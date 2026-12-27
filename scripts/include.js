@@ -30,6 +30,12 @@ function insertGtmScript() {
 
     // head에 스크립트 추가
     document.head.appendChild(gtmScript);
+
+    // 서버사이드 GTM용 컨테이너. dataLayer를 함께 쓰므로 gtm.js 이벤트는 다시 push하지 않는다
+    var sgtmScript = document.createElement('script');
+    sgtmScript.async = true;
+    sgtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PSHTFX9Q';
+    document.head.appendChild(sgtmScript);
 }
 
 // Cookiebot 삽입 함수를 Usercentrics 삽입 함수로 교체
